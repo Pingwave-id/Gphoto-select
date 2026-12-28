@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      margin: 0;
+    }
+    h2 { margin: 0 0 4px 0; font-size: 16px; color: #8b5cf6; }
+    .sub { font-size: 11px; color: #9ca3af; margin-bottom: 10px; line-height: 1.4; }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      margin: 6px 0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: filter 0.15s;
+      box-sizing: border-box;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.15); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: #059669; color: white; }
+    .btn-secondary { background: #374151; color: #eee; }
+    .btn-danger { background: #b91c1c; color: white; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row2 .btn { margin: 6px 0; }
+    .field { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; font-size: 13px; }
+    .field input[type="number"] {
+      width: 96px; background: #2e2650; color: #fff; border: 1px solid #55468c;
+      border-radius: 6px; padding: 5px 8px; font-size: 13px; box-sizing: border-box;
+    }
+    .check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; margin: 7px 0; cursor: pointer; line-height: 1.4; }
+    .status {
+      margin-top: 12px; padding: 10px; border-radius: 6px; background: #374151;
+      font-size: 12px; line-height: 1.5; word-break: break-word;
+    }
+    .info { margin-top: 10px; font-size: 11px; color: #9ca3af; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h2>📷 Google Photos Select All</h2>
+  <div class="sub">Pilih SEMUA foto &amp; video di library, lalu download per batch via Download bawaan Google. Panel lengkap ada di halaman Photos (pojok kanan bawah) — popup ini hanya remote control.</div>
+
+  <div class="field"><label for="batchSize">Ukuran batch</label><input type="number" id="batchSize" min="10" max="2000" step="10" value="500"></div>
+  <div class="field"><label for="waitSec">Jeda tunggu download (detik)</label><input type="number" id="waitSec" min="0" max="180" step="5" value="20"></div>
+  <label class="check"><input type="checkbox" id="autoDownload" checked> Auto-klik Download bawaan Google tiap batch</label>
+  <label class="check"><input type="checkbox" id="skipDone" checked> Lewati file yang sudah terdownload (riwayat)</label>
+
+  <button class="btn btn-primary" id="startBtn">▶ Mulai Batch Download — SEMUA File</button>
+  <div class="row2">
+    <button class="btn btn-secondary" id="pauseBtn">⏸ Pause / Resume</button>
+    <button class="btn btn-danger" id="stopBtn">⬛ STOP</button>
+  </div>
+  <div class="row2">
+    <button class="btn btn-secondary" id="selectVisibleBtn">✓ Select Visible</button>
+    <button class="btn btn-secondary" id="clearBtn">✗ Clear</button>
+  </div>
+
+  <div class="status" id="status">Membuka Google Photos…</div>
+  <div class="info">💡 Tab Photos harus tetap aktif &amp; terbuka. Zoom 50% disarankan. Bila ZIP batch gagal dibuat Google (terutama banyak video), turunkan batch ke 100–250.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
